@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecciona el tipo de Maltrato | Animal Help</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="selection-page">
+
+<!-- Orange Premium Loader -->
+<div id="loader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 9999; display: flex; align-items: center; justify-content: center; transition: opacity 0.8s ease;">
+    <div style="text-align: center;">
+        <div style="width: 80px; height: 80px; border: 5px solid #f3f3f3; border-top: 5px solid var(--accent-primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+        <h2 style="background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; letter-spacing: -1px;">ANIMAL HELP</h2>
+    </div>
+</div>
+
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 20px 5%;">
+    <a href="index.html" style="text-decoration: none;"><img src="images/Perrito imagen logo.jpg" alt="Patitas con Futuro" class="site-logo"></a>
+    <a href="index.html" class="btn-back">
+        <i data-lucide="arrow-left"></i>
+        <span>Volver a Inicio</span>
+    </a>
+</header>
+
+<main class="selection-container">
+    <div class="selection-header">
+        <h1 class="main-title">Justicia para quienes <br>no tienen voz</h1>
+        <p>Selecciona la categoría del incidente para iniciar tu reporte.</p>
+    </div>
+
+    <div class="selection-grid">
+        <!-- Card 1: Biocidio -->
+        <a href="reportar.html" class="selection-card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&q=80&w=400" alt="Biocidio">
+            </div>
+            <div class="card-info">
+                <h3>BIOCIDIO 350 ter</h3>
+                <p>Delito que consiste en causar la muerte de un animal de manera cruel, violenta o intencional. Incluye casos de envenenamiento, golpes, quemaduras, peleas clandestinas o cualquier acto que provoque su muerte.</p>
+                <div class="card-footer">
+                    <span>Reportar ahora</span>
+                    <i data-lucide="arrow-right"></i>
+                </div>
+            </div>
+        </a>
+
+        <!-- Card 2: Tratos Crueles -->
+        <a href="reportar.html" class="selection-card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=400" alt="Tratos Crueles">
+            </div>
+            <div class="card-info">
+                <h3>TRATOS CRUELES Art. 350 Bis</h3>
+                <p>Delito que ocurre cuando una persona provoca dolor, sufrimiento o daño a un animal, ya sea por agresión, abandono, negligencia o mantenerlo en condiciones inadecuadas. También incluye la falta de alimento, agua o atención veterinaria.</p>
+                <div class="card-footer">
+                    <span>Reportar ahora</span>
+                    <i data-lucide="arrow-right"></i>
+                </div>
+            </div>
+        </a>
+
+        <!-- Card 3: Animales Peligrosos sin Seguridad -->
+        <a href="reportar.html" class="selection-card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1608096299210-db7e38487075?auto=format&fit=crop&q=80&w=400" alt="Animales Peligrosos">
+            </div>
+            <div class="card-info">
+                <h3>ANIMALES PELIGROSOS SIN SEGURIDAD O.M. 164/2006</h3>
+                <p>Infracción cometida cuando una persona mantiene o circula con animales potencialmente peligrosos sin las medidas mínimas de seguridad, poniendo en riesgo a otras personas o animales.</p>
+                <div class="card-footer">
+                    <span>Reportar ahora</span>
+                    <i data-lucide="arrow-right"></i>
+                </div>
+            </div>
+        </a>
+
+        <!-- Card 4: Experimentación Animal -->
+        <a href="reportar.html" class="selection-card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=400" alt="Experimentación Animal">
+            </div>
+            <div class="card-info">
+                <h3>EXPERIMENTACIÓN ANIMAL SIN AUTORIZACIÓN O.M. 164/2006</h3>
+                <p>Infracción que ocurre cuando se realizan pruebas, experimentos o procedimientos en animales sin autorización legal o supervisión competente.</p>
+                <div class="card-footer">
+                    <span>Reportar ahora</span>
+                    <i data-lucide="arrow-right"></i>
+                </div>
+            </div>
+        </a>
+
+        <!-- Card 5: Otros Reportes -->
+        <a href="reportar.html" class="selection-card">
+            <div class="card-image">
+                <img src="images/perritos_hero_full.png" alt="Otros Reportes" style="object-position: center 65%;">
+            </div>
+            <div class="card-info">
+                <h3>OTROS REPORTES</h3>
+                <p>Cualquier otra situación relacionada con animales perdidos, en estado de abandono, venta irregular o casos de riesgo que requieran atención y no encajen en las categorías anteriores.</p>
+                <div class="card-footer">
+                    <span>Reportar ahora</span>
+                    <i data-lucide="arrow-right"></i>
+                </div>
+            </div>
+        </a>
+    </div>
+
+
+</main>
+
+<script>
+    lucide.createIcons();
+
+    // Loader dismiss
+    window.addEventListener('load', () => {
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 800);
+    });
+</script>
+</body>
+</html>

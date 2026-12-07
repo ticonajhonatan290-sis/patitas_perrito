@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Help | Centro de Adopción</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="selection-page">
+
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 20px 5%;">
+    <a href="index.html" style="text-decoration: none;"><img src="images/Perrito imagen logo.jpg" alt="Patitas con Futuro" class="site-logo"></a>
+    <a href="index.html" class="btn-back">
+        <i data-lucide="arrow-left"></i>
+        <span>Volver a Inicio</span>
+    </a>
+</header>
+
+<main class="selection-container">
+    <div class="selection-header">
+        <h1 class="main-title">Centro de <br>Adopción</h1>
+        <p>Encuentra a tu compañero ideal o publica un animalito que necesite hogar.</p>
+        <div style="margin-top: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <a href="publicar-adopcion.html" class="btn-primary" style="text-decoration: none;">
+                <i data-lucide="plus-circle"></i> Añadir en Adopción
+            </a>
+            <button class="btn-outline" onclick="abrirRequisitos()">
+                <i data-lucide="info"></i> Requisitos
+            </button>
+        </div>
+    </div>
+
+    <!-- Rejilla de Mascotas en Adopción -->
+    <div class="selection-grid" id="lista-adopciones">
+        <!-- Las mascotas se cargarán aquí dinámicamente -->
+        <div class="loading-state" style="grid-column: 1/-1; text-align: center; padding: 50px;">
+            <i data-lucide="loader" class="spin" style="width: 50px; height: 50px; color: var(--accent-secondary);"></i>
+            <p>Buscando amigos...</p>
+        </div>
+    </div>
+</main>
+
+<!-- Modal de Requisitos -->
+<div id="modal-requisitos" class="modal-admin-detail">
+    <div class="glass-panel modal-content-admin" style="max-width: 600px;">
+        <div class="modal-header">
+            <h2>Requisitos de Adopción</h2>
+            <button class="btn-close" onclick="cerrarRequisitos()">&times;</button>
+        </div>
+        <div class="modal-body-admin" style="grid-template-columns: 1fr; gap: 20px;">
+            <div class="info-group">
+                <label><i data-lucide="check" style="width: 14px;"></i> Compromiso</label>
+                <p>Ser mayor de edad y tener estabilidad domiciliaria.</p>
+            </div>
+            <div class="info-group">
+                <label><i data-lucide="check" style="width: 14px;"></i> Espacio</label>
+                <p>Contar con un lugar seguro y adecuado para el tamaño del animalito.</p>
+            </div>
+            <div class="info-group">
+                <label><i data-lucide="check" style="width: 14px;"></i> Seguimiento</label>
+                <p>Aceptar visitas periódicas de seguimiento inicial.</p>
+            </div>
+            <div class="info-group">
+                <label><i data-lucide="check" style="width: 14px;"></i> Salud</label>
+                <p>Comprometerse con el plan de vacunación y esterilización.</p>
+            </div>
+        </div>
+        <button class="btn-primary" onclick="cerrarRequisitos()" style="width: 100%; margin-top: 30px;">Entendido</button>
+    </div>
+</div>
+
+<!-- Modal de Detalle de Mascota Aesthetic -->
+<div id="modal-detalle-adopcion" class="modal-admin-detail">
+    <div class="glass-panel modal-content-admin modal-detail-pet">
+        <button class="btn-close" onclick="cerrarDetalleAdopcion()" style="position: absolute; right: 20px; top: 20px; z-index: 10;">&times;</button>
+        
+        <div class="pet-detail-container">
+            <div class="pet-detail-image">
+                <img id="det-imagen" src="" alt="Mascota">
+            </div>
+            <div class="pet-detail-info">
+                <span class="pet-detail-badge" id="det-badge">En Adopción</span>
+                <h2 id="det-nombre">Nombre</h2>
+                <div style="color: var(--accent-secondary); font-weight: 700; margin-bottom: 20px; font-size: 1.1rem;" id="det-edad">Edad</div>
+                <p class="pet-detail-desc" id="det-desc">Descripción detallada aquí...</p>
+                
+                <div class="pet-detail-actions">
+                    <button class="btn-primary" onclick="window.location.href='mailto:ayuda@animalhelp.com?subject=Interés en adopción'" style="flex: 1;">
+                        <i data-lucide="heart"></i> Me interesa
+                    </button>
+                    <button class="btn-outline" onclick="abrirRequisitos()">
+                        <i data-lucide="info"></i> Requisitos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Éxito Adopción -->
+<div id="modal-success-adopcion" class="modal-admin-detail">
+    <div class="glass-panel modal-content-admin" style="max-width: 400px; text-align: center;">
+        <i data-lucide="party-popper" style="width: 60px; height: 60px; color: var(--accent-secondary); margin-bottom: 20px;"></i>
+        <h2 style="color: var(--accent-secondary);">¡Publicado con éxito!</h2>
+        <p>Ahora muchas familias podrán conocer a este pequeño.</p>
+        <button class="btn-primary" onclick="cerrarSuccessAdopcion()" style="width: 100%; margin-top: 20px;">Genial</button>
+    </div>
+</div>
+
+<script type="module" src="script.js"></script>
+<script>
+    // Lucide se inicializará cuando el DOM esté listo o desde script.js
+    window.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) lucide.createIcons();
+    });
+</script>
+</body>
+</html>

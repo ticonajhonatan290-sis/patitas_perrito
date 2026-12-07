@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido | Animal Help</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="selection-page">
+
+<header>
+    <a href="home.html" style="text-decoration: none;"><img src="images/Perrito imagen logo.jpg" alt="Patitas con Futuro" class="site-logo"></a>
+    <div class="header-actions" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <button class="btn-outline" onclick="abrirMarcoLegal()">
+            <i data-lucide="scale" style="width: 16px; margin-right: 5px;"></i> Marco Legal
+        </button>
+        <button class="btn-outline" onclick="abrirFaq()">
+            <i data-lucide="help-circle" style="width: 16px; margin-right: 5px;"></i> ¿Qué pasó con mi denuncia?
+        </button>
+        <button class="btn-outline" onclick="abrirSeguimiento()">
+            <i data-lucide="search" style="width: 16px; margin-right: 5px;"></i> Seguimiento
+        </button>
+    </div>
+</header>
+
+<!-- MODAL DE SEGUIMIENTO -->
+<div id="modal-seguimiento" class="modal-admin-detail">
+    <div class="glass-panel modal-content-admin" style="max-width: 550px;">
+        <div class="modal-header">
+            <h2 style="color: var(--accent-primary);"><i data-lucide="search"></i> Rastrear Denuncia</h2>
+            <button class="btn-close" onclick="cerrarSeguimiento()">&times;</button>
+        </div>
+        <div class="modal-body-admin" style="display: block;">
+            <p style="color: var(--text-dim); margin-bottom: 25px; text-align: center;">Introduce el código de 6 caracteres que recibiste al enviar tu reporte para conocer su estado actual.</p>
+            
+            <div class="search-box">
+                <input type="text" id="input-seguimiento" placeholder="Ej: AB12-XY" maxlength="7">
+                <button class="btn-primary" onclick="buscarSeguimiento()" style="padding: 0 25px;">
+                    <i data-lucide="search"></i> Consultar
+                </button>
+            </div>
+
+            <div id="tracking-result" class="tracking-result-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                    <div>
+                        <span id="track-status" class="tracking-status-badge">Pendiente</span>
+                        <h4 id="track-municipio" style="font-size: 1.2rem; margin-top: 5px;">Municipio</h4>
+                    </div>
+                    <span id="track-fecha" style="font-size: 0.8rem; color: var(--text-dim);">Fecha</span>
+                </div>
+                
+                <div class="tracking-details">
+                    <strong style="display: block; margin-bottom: 8px; color: var(--accent-primary); font-size: 0.8rem; letter-spacing: 1px;">ÚLTIMA ACTUALIZACIÓN:</strong>
+                    <p id="track-detalle">Aquí aparecerá el comentario del administrador sobre el progreso del caso.</p>
+                </div>
+
+                <button class="btn-outline" onclick="reiniciarSeguimiento()" style="width: 100%; margin-top: 25px; border-radius: 15px; height: 50px; font-weight: 700; color: var(--text-dim);">
+                    <i data-lucide="refresh-cw" style="width: 16px; margin-right: 8px;"></i> Realizar otra consulta
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero-home">
+        <div class="hero-bg-scene" aria-hidden="true">
+            <div class="bg-sun-glow"></div>
+
+            <!-- Arco iris pastel sutil en el cielo -->
+            <svg class="bg-rainbow-arc" viewBox="0 0 1000 320" preserveAspectRatio="none">
+                <path d="M40,310 Q500,-60 960,310" fill="none" stroke="rgba(255, 138, 0, 0.35)" stroke-width="14" stroke-linecap="round"/>
+                <path d="M58,310 Q500,-38 942,310" fill="none" stroke="rgba(250, 204, 21, 0.35)" stroke-width="12" stroke-linecap="round"/>
+                <path d="M74,310 Q500,-18 926,310" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="12" stroke-linecap="round"/>
+            </svg>
+
+            <div class="bg-cloud bg-cloud-1"></div>
+            <div class="bg-cloud bg-cloud-2"></div>
+            <div class="bg-cloud bg-cloud-3"></div>
+
+            <!-- Destellos mágicos en el cielo -->
+            <div class="bg-sparkle" style="top: 14%; left: 10%; animation-delay: 0s;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            </div>
+            <div class="bg-sparkle" style="top: 18%; left: 48%; animation-delay: -1.4s; color: #38bdf8;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            </div>
+            <div class="bg-sparkle" style="top: 38%; left: 53%; animation-delay: -2.6s; color: #fb923c;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            </div>
+            <div class="bg-sparkle" style="top: 12%; right: 10%; animation-delay: -0.8s;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            </div>
+            <div class="bg-sparkle" style="top: 46%; right: 6%; animation-delay: -2.1s; color: #38bdf8;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            </div>
+
+            <!-- Mariposas volando -->
+            <div class="bg-butterfly bg-butterfly-1">
+                <svg class="butterfly-wings" width="34" height="28" viewBox="0 0 40 32">
+                    <path d="M20,16 C12,2 2,6 6,16 C2,24 12,28 20,18 Z" fill="#fb923c" opacity="0.78"/>
+                    <path d="M20,16 C28,2 38,6 34,16 C38,24 28,28 20,18 Z" fill="#fdba74" opacity="0.78"/>
+                    <rect x="19" y="10" width="2" height="14" rx="1" fill="#475569"/>
+                </svg>
+            </div>
+            <div class="bg-butterfly bg-butterfly-2">
+                <svg class="butterfly-wings" width="28" height="24" viewBox="0 0 40 32">
+                    <path d="M20,16 C12,2 2,6 6,16 C2,24 12,28 20,18 Z" fill="#38bdf8" opacity="0.75"/>
+                    <path d="M20,16 C28,2 38,6 34,16 C38,24 28,28 20,18 Z" fill="#7dd3fc" opacity="0.75"/>
+                    <rect x="19" y="10" width="2" height="14" rx="1" fill="#475569"/>
+                </svg>
+            </div>
+
+            <!-- Paisaje mágico de fondo: colinas, arbolitos, flores y casita -->
+            <svg class="bg-hills" viewBox="0 0 1440 230" preserveAspectRatio="none">
+                <!-- Colina lejana -->
+                <path d="M0,125 C280,55 560,150 880,90 C1140,40 1320,85 1440,70 L1440,230 L0,230 Z" fill="rgba(125, 211, 252, 0.25)"></path>
+                <!-- Árboles estilizados lejanos -->
+                <g opacity="0.48">
+                    <rect x="78" y="100" width="10" height="40" rx="4" fill="#d97706"/>
+                    <circle cx="83" cy="86" r="28" fill="#86efac"/>
+                    <circle cx="66" cy="96" r="18" fill="#4ade80"/>
+                    <circle cx="100" cy="96" r="18" fill="#4ade80"/>
+
+                    <rect x="1335" y="76" width="12" height="46" rx="4" fill="#d97706"/>
+                    <circle cx="1341" cy="60" r="32" fill="#86efac"/>
+                    <circle cx="1320" cy="74" r="20" fill="#4ade80"/>
+                    <circle cx="1362" cy="74" r="20" fill="#4ade80"/>
+                </g>
+                <!-- Casita acogedora en la pradera -->
+                <g transform="translate(650, 74)" opacity="0.52">
+                    <rect x="12" y="28" width="52" height="36" rx="4" fill="#fed7aa"/>
+                    <polygon points="4,30 38,4 72,30" fill="#fb923c"/>
+                    <path d="M30,64 L30,44 Q38,37 46,44 L46,64 Z" fill="#0891b2"/>
+                    <circle cx="38" cy="20" r="5" fill="#ffffff"/>
+                </g>
+                <!-- Colina intermedia -->
+                <path d="M0,158 C340,95 680,185 1040,125 C1240,95 1360,125 1440,115 L1440,230 L0,230 Z" fill="rgba(167, 243, 208, 0.42)"></path>
+                <!-- Prado frontal cálido -->
+                <path d="M0,188 C380,150 760,210 1150,168 C1310,152 1390,168 1440,174 L1440,230 L0,230 Z" fill="rgba(254, 215, 170, 0.55)"></path>
+                <!-- Florecitas en el prado -->
+                <g opacity="0.7">
+                    <circle cx="190" cy="184" r="5" fill="#fb7185"/><circle cx="190" cy="184" r="2" fill="#fef08a"/>
+                    <circle cx="430" cy="192" r="4.5" fill="#f97316"/><circle cx="430" cy="192" r="1.8" fill="#fef08a"/>
+                    <circle cx="810" cy="188" r="5" fill="#38bdf8"/><circle cx="810" cy="188" r="2" fill="#fef08a"/>
+                    <circle cx="1190" cy="180" r="5" fill="#fb7185"/><circle cx="1190" cy="180" r="2" fill="#fef08a"/>
+                </g>
+            </svg>
+
+            <!-- Corazones y huellas sutiles -->
+            <div class="bg-heart-float" style="left: 14%; bottom: 135px; animation-delay: 0s;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div class="bg-heart-float" style="left: 48%; bottom: 125px; animation-delay: -2.8s; color: rgba(8, 145, 178, 0.5);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div class="bg-paw-trail" style="left: 25%; animation-delay: -1s;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="8" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="17" cy="8" r="2.2"/><path d="M12 11c-3 0-5 2-5 4.5C7 17.5 9 19 12 19s5-1.5 5-3.5C17 13 15 11 12 11z"/></svg>
+            </div>
+            <div class="bg-paw-trail" style="left: 62%; animation-delay: -3.2s;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="8" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="17" cy="8" r="2.2"/><path d="M12 11c-3 0-5 2-5 4.5C7 17.5 9 19 12 19s5-1.5 5-3.5C17 13 15 11 12 11z"/></svg>
+            </div>
+
+            <!-- Perrito 1 caminando hacia la derecha -->
+            <div class="pet-walker pet-walker-1">
+                <svg class="pet-sprite" viewBox="0 0 120 90">
+                    <path class="pet-tail" d="M26,46 Q12,30 19,21 Q26,22 31,42 Z" fill="#ea580c"/>
+                    <rect class="pet-leg-a" x="34" y="54" width="8" height="22" rx="4" fill="#d97706"/>
+                    <rect class="pet-leg-a" x="67" y="54" width="8" height="22" rx="4" fill="#d97706"/>
+                    <ellipse cx="53" cy="48" rx="25" ry="15" fill="#fb923c"/>
+                    <path d="M46,56 Q62,62 74,52 Q70,42 54,44 Z" fill="#fff7ed"/>
+                    <rect class="pet-leg-b" x="40" y="56" width="8" height="23" rx="4" fill="#f97316"/>
+                    <rect class="pet-leg-b" x="61" y="56" width="8" height="23" rx="4" fill="#f97316"/>
+                    <path d="M66,35 Q74,41 78,49" stroke="#0891b2" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    <circle cx="77" cy="51" r="3.8" fill="#facc15"/>
+                    <ellipse cx="83" cy="30" rx="17" ry="15" fill="#fb923c"/>
+                    <ellipse cx="94" cy="34" rx="9" ry="7" fill="#fff7ed"/>
+                    <circle cx="101" cy="31" r="2.8" fill="#1e293b"/>
+                    <path d="M92,37 Q96,40 99,36" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                    <circle cx="87" cy="25" r="2.7" fill="#1e293b"/>
+                    <circle cx="88" cy="24" r="0.9" fill="#ffffff"/>
+                    <circle cx="83" cy="33" r="3" fill="rgba(251, 113, 133, 0.45)"/>
+                    <path class="pet-ear" d="M70,19 Q61,25 64,39 Q72,41 75,27 Z" fill="#ea580c"/>
+                </svg>
+            </div>
+
+            <!-- Gatito 1 caminando hacia la izquierda -->
+            <div class="pet-walker pet-walker-2">
+                <svg class="pet-sprite" viewBox="0 0 110 85">
+                    <path class="pet-tail" d="M25,46 Q11,22 20,14 Q26,12 24,20 Q18,28 30,44" stroke="#64748b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                    <rect class="pet-leg-a" x="35" y="52" width="7" height="20" rx="3.5" fill="#64748b"/>
+                    <rect class="pet-leg-a" x="63" y="52" width="7" height="20" rx="3.5" fill="#64748b"/>
+                    <ellipse cx="50" cy="47" rx="22" ry="13.5" fill="#94a3b8"/>
+                    <ellipse cx="56" cy="51" rx="13" ry="8" fill="#f8fafc"/>
+                    <rect class="pet-leg-b" x="41" y="54" width="7" height="20" rx="3.5" fill="#cbd5e1"/>
+                    <rect class="pet-leg-b" x="58" y="54" width="7" height="20" rx="3.5" fill="#cbd5e1"/>
+                    <path d="M62,36 Q69,41 72,48" stroke="#f97316" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                    <circle cx="71" cy="50" r="3" fill="#facc15"/>
+                    <polygon points="61,22 60,7 71,16" fill="#94a3b8"/>
+                    <polygon points="62,20 62,10 69,16" fill="#fda4af"/>
+                    <polygon points="77,16 86,7 85,22" fill="#94a3b8"/>
+                    <polygon points="78,16 84,10 84,20" fill="#fda4af"/>
+                    <circle cx="74" cy="30" r="14.5" fill="#94a3b8"/>
+                    <ellipse cx="78" cy="33" rx="8.5" ry="6.5" fill="#f8fafc"/>
+                    <path d="M69,26 Q72,23 75,26" stroke="#1e293b" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <path d="M79,26 Q82,23 85,26" stroke="#1e293b" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <polygon points="78,31 82,31 80,34" fill="#fb7185"/>
+                    <line x1="62" y1="32" x2="70" y2="33" stroke="#64748b" stroke-width="1.2"/>
+                    <line x1="62" y1="36" x2="70" y2="35" stroke="#64748b" stroke-width="1.2"/>
+                    <line x1="86" y1="33" x2="94" y2="32" stroke="#64748b" stroke-width="1.2"/>
+                    <line x1="86" y1="35" x2="94" y2="36" stroke="#64748b" stroke-width="1.2"/>
+                </svg>
+            </div>
+
+            <!-- Gatito 2 caminando hacia la derecha -->
+            <div class="pet-walker pet-walker-3">
+                <svg class="pet-sprite" viewBox="0 0 110 85">
+                    <path class="pet-tail" d="M25,46 Q11,22 20,14 Q26,12 24,20 Q18,28 30,44" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                    <rect class="pet-leg-a" x="35" y="52" width="7" height="20" rx="3.5" fill="#d97706"/>
+                    <rect class="pet-leg-a" x="63" y="52" width="7" height="20" rx="3.5" fill="#d97706"/>
+                    <ellipse cx="50" cy="47" rx="22" ry="13.5" fill="#fbbf24"/>
+                    <ellipse cx="56" cy="51" rx="13" ry="8" fill="#fffbeb"/>
+                    <rect class="pet-leg-b" x="41" y="54" width="7" height="20" rx="3.5" fill="#fcd34d"/>
+                    <rect class="pet-leg-b" x="58" y="54" width="7" height="20" rx="3.5" fill="#fcd34d"/>
+                    <path d="M62,36 Q69,41 72,48" stroke="#0891b2" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                    <polygon points="61,22 60,7 71,16" fill="#fbbf24"/>
+                    <polygon points="62,20 62,10 69,16" fill="#fda4af"/>
+                    <polygon points="77,16 86,7 85,22" fill="#fbbf24"/>
+                    <polygon points="78,16 84,10 84,20" fill="#fda4af"/>
+                    <circle cx="74" cy="30" r="14.5" fill="#fbbf24"/>
+                    <ellipse cx="78" cy="33" rx="8.5" ry="6.5" fill="#fffbeb"/>
+                    <circle cx="72" cy="26" r="2.2" fill="#1e293b"/>
+                    <circle cx="82" cy="26" r="2.2" fill="#1e293b"/>
+                    <polygon points="78,31 82,31 80,34" fill="#fb7185"/>
+                </svg>
+            </div>
+
+            <!-- Perrito 2 caminando hacia la izquierda -->
+            <div class="pet-walker pet-walker-4">
+                <svg class="pet-sprite" viewBox="0 0 120 90">
+                    <path class="pet-tail" d="M26,46 Q12,30 19,21 Q26,22 31,42 Z" fill="#0891b2"/>
+                    <rect class="pet-leg-a" x="34" y="54" width="8" height="22" rx="4" fill="#0e7490"/>
+                    <rect class="pet-leg-a" x="67" y="54" width="8" height="22" rx="4" fill="#0e7490"/>
+                    <ellipse cx="53" cy="48" rx="25" ry="15" fill="#38bdf8"/>
+                    <path d="M46,56 Q62,62 74,52 Q70,42 54,44 Z" fill="#f0f9ff"/>
+                    <rect class="pet-leg-b" x="40" y="56" width="8" height="23" rx="4" fill="#0ea5e9"/>
+                    <rect class="pet-leg-b" x="61" y="56" width="8" height="23" rx="4" fill="#0ea5e9"/>
+                    <path d="M66,35 Q74,41 78,49" stroke="#f97316" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    <ellipse cx="83" cy="30" rx="17" ry="15" fill="#38bdf8"/>
+                    <ellipse cx="94" cy="34" rx="9" ry="7" fill="#f0f9ff"/>
+                    <circle cx="101" cy="31" r="2.8" fill="#1e293b"/>
+                    <circle cx="87" cy="25" r="2.7" fill="#1e293b"/>
+                    <path class="pet-ear" d="M70,19 Q61,25 64,39 Q72,41 75,27 Z" fill="#0284c7"/>
+                </svg>
+            </div>
+        </div>
+        <div class="hero-grid">
+            <div class="hero-left">
+                <h1 class="main-title hero-title">Protegiendo a quienes <br>no tienen voz</h1>
+                <p class="hero-subtitle">Plataforma digital para la vigilancia, protección y denuncia de maltrato animal en cumplimiento de la Ley 700.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary hero-btn-primary" onclick="window.location.href='index.html'">
+                        Realizar Denuncia
+                    </button>
+                    <a href="#adopcion" class="btn-outline-text hero-secondary-btn">
+                        <i data-lucide="heart" style="color: var(--accent-primary);"></i>
+                        <span>Ver Adopciones</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-logo-showcase">
+                    <img src="images/Perrito imagen logo.jpg" alt="Patitas con Futuro S.R.L." class="hero-logo-img">
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="stat-total">0</span>
+                        <span class="stat-label">Casos Recibidos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="stat-atendidos">0</span>
+                        <span class="stat-label">Casos Atendidos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Sections -->
+    <section class="info-sections-container" style="padding: 60px 5%;">
+        <div class="patitas-about-grid">
+            <div class="patitas-about-card">
+                <h2 class="patitas-about-title">🐾 <span>PATITAS CON FUTURO</span></h2>
+                <p class="patitas-about-subtitle">Un hogar, una oportunidad, una nueva vida.</p>
+
+                <p class="patitas-about-text">
+                    En Patitas con Futuro S.R.L. creemos que todos los animales merecen vivir con amor, respeto y protección. Somos una iniciativa comprometida con el bienestar animal, dedicada a promover el rescate, la atención y la adopción responsable de animales que necesitan una segunda oportunidad.
+                </p>
+                <p class="patitas-about-text">
+                    Nuestra plataforma busca conectar a personas que desean ayudar con animales que se encuentran perdidos, abandonados o en situación de maltrato. Aquí podrás compartir reportes, encontrar información, conocer casos que necesitan apoyo y contribuir a que más animalitos reciban la atención y el cuidado que merecen.
+                </p>
+                <p class="patitas-about-text">
+                    Trabajamos con el propósito de fomentar la responsabilidad y la solidaridad hacia los animales, promoviendo la participación de la ciudadanía y el apoyo de personas e instituciones comprometidas con su protección.
+                </p>
+                <p class="patitas-about-text">
+                    Porque rescatar una vida puede cambiarlo todo. Cada reporte, cada ayuda y cada adopción responsable representan una oportunidad para construir un futuro mejor.
+                </p>
+
+                <div class="patitas-callout">
+                    <h3>❤️ ¡Sé parte del cambio!</h3>
+                    <p>Ayúdanos a darles una nueva oportunidad. Porque detrás de cada patita hay una historia que merece un final feliz.</p>
+                    <p class="patitas-callout-closing">Patitas con Futuro: juntos por una vida digna para todos los animales. 🐶🐱</p>
+                </div>
+            </div>
+
+            <div class="patitas-about-media">
+                <img src="images/patitas_nosotros.jpg" alt="Patitas con Futuro - Un hogar, una oportunidad, una nueva vida">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tutorial Bento 3D -->
+    <section class="tutorial-section">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 style="font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 900; letter-spacing: -2px;">Ayudar es simple.<br><span style="color: var(--accent-primary);">Aquí te enseñamos cómo.</span></h2>
+        </div>
+
+        <div class="bento-container">
+            <!-- Paso 1 -->
+            <div class="bento-item bento-1">
+                <span class="bento-number">01 <i data-lucide="paw-print" style="width: 28px; height: 28px; vertical-align: middle; opacity: 0.5; display: inline-block; transform: rotate(-10deg);"></i></span>
+                <div class="bento-icon" style="color: var(--accent-primary);"><i data-lucide="camera" style="width: 80px; height: 80px;"></i></div>
+                <h3>Captura la Verdad</h3>
+                <p style="color: var(--text-dim);">Una imagen vale más que mil palabras. Toma una foto clara del animalito y su entorno para que sirva como prueba irrefutable.</p>
+                <div class="bento-paw-decor" style="color: var(--accent-primary);"><i data-lucide="paw-print"></i></div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="bento-item bento-2">
+                <span class="bento-number">02 <i data-lucide="paw-print" style="width: 28px; height: 28px; vertical-align: middle; opacity: 0.5; display: inline-block; transform: rotate(-10deg);"></i></span>
+                <div class="bento-icon" style="color: #00d1ff;"><i data-lucide="map-pin" style="width: 80px; height: 80px;"></i></div>
+                <h3>Marca el Punto</h3>
+                <p>No te pierdas. Usa el GPS integrado para fijar la ubicación exacta. Si no estás ahí, marca el punto en el mapa interactivo.</p>
+                <div class="bento-paw-decor" style="color: #00d1ff;"><i data-lucide="paw-print"></i></div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="bento-item bento-3">
+                <span class="bento-number">03 <i data-lucide="paw-print" style="width: 28px; height: 28px; vertical-align: middle; opacity: 0.5; display: inline-block; transform: rotate(-10deg);"></i></span>
+                <div class="bento-icon" style="color: white; opacity: 0.3;"><i data-lucide="file-edit" style="width: 80px; height: 80px;"></i></div>
+                <h3>Cuenta la Historia</h3>
+                <p>¿Qué sucedió? Describe brevemente la situación. Seleccionar el municipio (El Alto) ayuda a dirigir tu reporte a la unidad correcta.</p>
+                <div class="bento-paw-decor" style="color: white;"><i data-lucide="paw-print"></i></div>
+            </div>
+
+            <!-- Paso 4 -->
+            <div class="bento-item bento-4">
+                <span class="bento-number">04 <i data-lucide="paw-print" style="width: 28px; height: 28px; vertical-align: middle; opacity: 0.5; display: inline-block; transform: rotate(-10deg);"></i></span>
+                <div class="bento-icon" style="color: var(--accent-primary);"><i data-lucide="shield-check" style="width: 80px; height: 80px;"></i></div>
+                <h3>Activa el Protocolo</h3>
+                <p style="color: var(--text-main);">Al enviar, tu reporte entra en la red de vigilancia de la Ley 700. POFOMA y Zoonosis recibirán la alerta para intervenir.</p>
+                <div class="bento-paw-decor" style="color: var(--accent-primary);"><i data-lucide="paw-print"></i></div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Sección de Adopción -->
+    <section id="adopcion" class="adoption-preview" style="padding: 100px 5%; text-align: center; background: white;">
+        <h2 style="font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; margin-bottom: 40px; letter-spacing: -1px;">Centros de Adopción y Rescate</h2>
+        
+        <div style="margin-bottom: 50px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <div class="adoption-counter-badge">
+                <span id="count-adopciones">0</span>
+            </div>
+            <div style="text-align: left;">
+                <p style="color: var(--text-main); margin: 0; font-size: 1.4rem; font-weight: 800; line-height: 1.1;">Animalitos buscando hogar</p>
+                <p style="color: var(--text-dim); margin: 5px 0 0; font-size: 1rem; font-weight: 500;">Tu nuevo mejor amigo te está esperando</p>
+            </div>
+        </div>
+        
+        <div style="max-width: 900px; margin: 0 auto;">
+            <a href="adopcion.html" class="selection-card adoption-card hero-card" style="text-decoration: none; display: block; background: white; border-radius: 40px; overflow: hidden; box-shadow: var(--shadow-premium); border: 1px solid var(--glass-border); transition: all 0.5s ease;">
+                <div class="card-image" style="height: 450px; overflow: hidden;">
+                    <img src="images/adopcion_hero.png" alt="Adopta un amigo" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="card-info" style="padding: 40px; text-align: center;">
+                    <h3 style="font-size: 2rem; margin-bottom: 15px; color: var(--text-main);">Adopta y quiere a un animalito</h3>
+                    <p style="color: var(--text-dim); font-size: 1.1rem; margin-bottom: 25px;">Ellos solo buscan un hogar y mucho amor. Encuentra a tu nuevo mejor amigo en nuestro centro de adopción.</p>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--accent-primary); font-weight: 700; font-size: 1.2rem;">
+                        <span>Entrar al Centro de Adopción</span>
+                        <i data-lucide="heart"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <img src="images/Perrito imagen logo.jpg" alt="Patitas con Futuro" class="site-logo">
+            <p>Plataforma dedicada a la protección y defensa de los derechos de los animales en El Alto. Trabajamos en conjunto con POFOMA y Zoonosis para garantizar el cumplimiento de la Ley 700.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Plataforma</h3>
+            <ul class="footer-links">
+                <li><a href="home.html">Inicio</a></li>
+                <li><a href="index.html">Reportar Maltrato</a></li>
+                <li><a href="adopcion.html">Centro de Adopción</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Información Legal</h3>
+            <ul class="footer-links">
+                <li><a href="#" onclick="abrirReservaLegal()">Reserva Legal</a></li>
+                <li><a href="#" onclick="abrirReservaLegal()">Términos y Condiciones</a></li>
+                <li><a href="#" onclick="abrirReservaLegal()">Política de Privacidad</a></li>
+                <li><a href="#" onclick="abrirReservaLegal()">Aspectos Legales (Ley 700)</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Síguenos</h3>
+            <div class="social-links">
+                <a href="#"><i data-lucide="facebook"></i></a>
+                <a href="#"><i data-lucide="instagram"></i></a>
+                <a href="#"><i data-lucide="twitter"></i></a>
+                <a href="#"><i data-lucide="youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Animal Help - Innovación en Defensa Animal. Todos los derechos reservados.</p>
+        <p>Desarrollado para la Protección de la Vida</p>
+    </div>
+</footer>
+
+<!-- MODAL DE RESERVA LEGAL -->
+<div id="modal-reserva-legal" class="modal-admin-detail" style="z-index: 10000;">
+    <div class="glass-panel modal-content-admin" style="max-width: 700px; text-align: left;">
+        <div class="modal-header">
+            <h2 style="color: var(--accent-primary);"><i data-lucide="shield-check"></i> Reserva Legal y Aspectos Jurídicos</h2>
+            <button class="btn-close" onclick="cerrarReservaLegal()">&times;</button>
+        </div>
+        <div class="modal-body-admin" style="grid-template-columns: 1fr; max-height: 60vh; overflow-y: auto; padding-right: 20px;">
+            <div class="info-group">
+                <label>1. Marco Normativo (Ley 700)</label>
+                <p>Toda denuncia realizada a través de esta plataforma se enmarca en la Ley N° 700 "Para la Defensa de los Animales contra Actos de Crueldad y Maltrato". El usuario asume la responsabilidad legal sobre la veracidad de los hechos reportados.</p>
+            </div>
+            <div class="info-group">
+                <label>2. Protección de Datos y Privacidad</label>
+                <p>La información recopilada (imágenes, ubicación GPS y descripciones) tiene como único fin servir de evidencia ante las autoridades competentes (POFOMA y Zoonosis). No se compartirá información con terceros ajenos al proceso de investigación.</p>
+            </div>
+            <div class="info-group">
+                <label>3. Uso de la Ubicación</label>
+                <p>Al utilizar la función de "Ubicación Actual", el usuario consiente el uso de sus coordenadas geográficas exclusivamente para la geolocalización del incidente reportado.</p>
+            </div>
+            <div class="info-group">
+                <label>4. Propiedad Intelectual</label>
+                <p>El diseño, logotipos y estructura de Animal Help son propiedad de sus desarrolladores. Queda prohibida la reproducción total o parcial sin autorización expresa.</p>
+            </div>
+        </div>
+        <button class="btn-primary" onclick="cerrarReservaLegal()" style="width: 100%; margin-top: 30px;">He leído y acepto los términos</button>
+    </div>
+</div>
+
+<!-- MODAL DE MARCO LEGAL -->
+<div id="modal-marco-legal" class="modal-admin-detail" style="z-index: 10000; display: none;">
+    <div class="glass-panel modal-content-admin" style="max-width: 950px; width: 95%; text-align: left; padding: 30px;">
+        <div class="modal-header" style="margin-bottom: 20px;">
+            <h2 style="color: var(--accent-primary); display: flex; align-items: center; gap: 10px; font-size: clamp(1.4rem, 4vw, 1.8rem);">
+                <i data-lucide="scale" style="width: 28px; height: 28px;"></i> Marco Legal y Normativas
+            </h2>
+            <button class="btn-close" onclick="cerrarMarcoLegal()">&times;</button>
+        </div>
+        
+        <div class="marco-legal-layout">
+            <!-- Sidebar Navigation -->
+            <div class="marco-legal-menu">
+                <button class="marco-legal-tab-btn active" onclick="cambiarTabMarcoLegal(0)">
+                    <span>CPE Bolivia</span>
+                    <span class="tab-subtitle">Constitución Política</span>
+                </button>
+                <button class="marco-legal-tab-btn" onclick="cambiarTabMarcoLegal(1)">
+                    <span>Ley N.º 700</span>
+                    <span class="tab-subtitle">Defensa de los Animales</span>
+                </button>
+                <button class="marco-legal-tab-btn" onclick="cambiarTabMarcoLegal(2)">
+                    <span>Ley N.º 1333</span>
+                    <span class="tab-subtitle">Medio Ambiente</span>
+                </button>
+                <button class="marco-legal-tab-btn" onclick="cambiarTabMarcoLegal(3)">
+                    <span>O.M. N.º 164/2006</span>
+                    <span class="tab-subtitle">Gob. Mpal. de El Alto</span>
+                </button>
+                <button class="marco-legal-tab-btn" onclick="cambiarTabMarcoLegal(4)">
+                    <span>Ley N.º 553</span>
+                    <span class="tab-subtitle">Perros Peligrosos</span>
+                </button>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="marco-legal-content">
+                
+                <!-- Tab 1: CPE Bolivia -->
+                <div class="marco-legal-pane active">
+                    <div class="law-header">
+                        <h3>Constitución Política del Estado Plurinacional de Bolivia</h3>
+                        <span class="law-date">Promulgada el 7 de febrero de 2009</span>
+                        <p>La norma suprema del ordenamiento jurídico boliviano establece la obligación del Estado y la sociedad de proteger y conservar el medio ambiente y los seres vivos.</p>
+                    </div>
+                    <div class="law-cards-list">
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="shield" style="width: 18px; color: var(--accent-primary);"></i> Artículo 33</span>
+                                <span class="law-badge derecho">Derecho</span>
+                            </div>
+                            <p class="law-card-desc">Derecho a un medio ambiente saludable y protección de los seres vivos.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="user-check" style="width: 18px; color: var(--accent-primary);"></i> Artículo 108 (Num. 16)</span>
+                                <span class="law-badge deber">Deber</span>
+                            </div>
+                            <p class="law-card-desc">Deberes de los bolivianos a proteger y defender un medio ambiente adecuado para los seres vivos.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="building" style="width: 18px; color: var(--accent-primary);"></i> Artículo 302.I (Num. 5)</span>
+                                <span class="law-badge competencia">Competencia</span>
+                            </div>
+                            <p class="law-card-desc">Competencias de los Gobiernos Autónomos Municipales: Protección del medio ambiente, fauna silvestre y animales domésticos.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 2: Ley N.º 700 -->
+                <div class="marco-legal-pane">
+                    <div class="law-header">
+                        <h3>Ley N.º 700: Ley para la Defensa de los Animales Contra Actos de Crueldad y Maltrato</h3>
+                        <span class="law-date">Ley de 1 de junio de 2015</span>
+                        <p>Establece la protección de los animales contra actos de violencia, crueldad y maltrato, y busca prevenir y sancionar estas conductas.</p>
+                    </div>
+                    <div class="law-cards-list">
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="gavel" style="width: 18px; color: var(--accent-primary);"></i> Artículo 10</span>
+                                <span class="law-badge competencia">Código Penal</span>
+                            </div>
+                            <p class="law-card-desc">Tratos Crueles y Biocidio incorpora delitos por maltrato animal al Código Penal.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="alert-triangle" style="width: 18px; color: var(--accent-primary);"></i> Artículo 350 Bis</span>
+                                <span class="law-badge sancion">Sanción</span>
+                            </div>
+                            <p class="law-card-desc">Tratos Crueles: Sanción de <strong>6 meses a 1 año</strong> de privación de libertad por actos de crueldad o maltrato grave contra animales.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="skull" style="width: 18px; color: var(--accent-primary);"></i> Artículo 350 Ter</span>
+                                <span class="law-badge sancion">Sanción</span>
+                            </div>
+                            <p class="law-card-desc">Biocidio: Sanción de <strong>2 a 5 años</strong> de privación de libertad por causar la muerte de un animal con crueldad o motivos fútiles.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="heart-handshake" style="width: 18px; color: var(--accent-primary);"></i> Artículo 5</span>
+                                <span class="law-badge deber">Obligación</span>
+                            </div>
+                            <p class="law-card-desc">Obligaciones de las personas: Es el deber de cuidar, no abandonar, proteger y denunciar el maltrato animal.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="ban" style="width: 18px; color: var(--accent-primary);"></i> Artículo 6</span>
+                                <span class="law-badge prohibicion">Prohibición</span>
+                            </div>
+                            <p class="law-card-desc">Prohíbe prácticas que provoquen sufrimiento, crueldad o daño a los animales.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 3: Ley N.º 1333 -->
+                <div class="marco-legal-pane">
+                    <div class="law-header">
+                        <h3>Ley N.º 1333: Ley del Medio Ambiente</h3>
+                        <span class="law-date">Ley de 27 de abril de 1992</span>
+                        <p>Protege el medio ambiente, recursos naturales y fauna, regulando actividades que causen daño ambiental.</p>
+                    </div>
+                    <div class="law-cards-list">
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="alert-circle" style="width: 18px; color: var(--accent-primary);"></i> Artículo 99</span>
+                                <span class="law-badge competencia">Administrativo</span>
+                            </div>
+                            <p class="law-card-desc">Las infracciones ambientales son sancionadas por autoridad competente cuando no constituyen delito.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="gavel" style="width: 18px; color: var(--accent-primary);"></i> Artículo 110</span>
+                                <span class="law-badge sancion">Sanción</span>
+                            </div>
+                            <p class="law-card-desc">Delitos contra fauna: Se sanciona la caza, pesca o captura ilegal de animales con medios prohibidos con <strong>1 a 3 años</strong> de privación de libertad.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="truck" style="width: 18px; color: var(--accent-primary);"></i> Artículo 111</span>
+                                <span class="law-badge sancion">Sanción</span>
+                            </div>
+                            <p class="law-card-desc">Tráfico y tenencia ilegal de fauna: Sanciona la captura, transporte o comercialización ilegal de especies con hasta <strong>2 años</strong> de privación de libertad.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 4: Ordenanza Municipal El Alto -->
+                <div class="marco-legal-pane">
+                    <div class="law-header">
+                        <h3>Ordenanza Municipal N.º 164/2006</h3>
+                        <span class="law-date">Gobierno Autónomo Municipal de El Alto</span>
+                        <p>Normativa local del Municipio de El Alto destinada a regular y controlar la tenencia y protección de los animales.</p>
+                    </div>
+                    <div class="law-cards-list">
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="home" style="width: 18px; color: var(--accent-primary);"></i> Artículo 6</span>
+                                <span class="law-badge prohibicion">Negligencia</span>
+                            </div>
+                            <p class="law-card-desc">Sanción por negligencia en el cuidado animal: Obliga al dueño a brindar cuidado, alimentación y espacio adecuado; el incumplimiento genera multa y decomiso del animal.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="eye-off" style="width: 18px; color: var(--accent-primary);"></i> Artículo 8</span>
+                                <span class="law-badge prohibicion">Prohibición</span>
+                            </div>
+                            <p class="law-card-desc">Prohíbe espectáculos que fomenten agresividad animal y sanciona con multas y decomiso de animales.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="swords" style="width: 18px; color: var(--accent-primary);"></i> Artículo 9</span>
+                                <span class="law-badge prohibicion">Prohibición</span>
+                            </div>
+                            <p class="law-card-desc">Riñas de gallos y peleas de perros: Se prohíbe peleas de animales; se establece decomiso inmediato y sanciones económicas.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="utensils" style="width: 18px; color: var(--accent-primary);"></i> Artículo 14</span>
+                                <span class="law-badge prohibicion">Prohibición</span>
+                            </div>
+                            <p class="law-card-desc">Prohíbe tener animales de consumo como domésticos. En caso de incumplimiento, serán decomisados y el propietario deberá pagar una multa.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 5: Ley N.º 553 -->
+                <div class="marco-legal-pane">
+                    <div class="law-header">
+                        <h3>Ley N.º 553: Ley de Regulación de Tenencia de Perros Peligrosos para la Seguridad Ciudadana</h3>
+                        <span class="law-date">Ley de 1 de agosto de 2014</span>
+                        <p>Regula la tenencia, registro, control y medidas de seguridad para perros considerados peligrosos, buscando prevenir agresiones y proteger a las personas.</p>
+                    </div>
+                    <div class="law-cards-list">
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="shield-alert" style="width: 18px; color: var(--accent-primary);"></i> Artículo 12</span>
+                                <span class="law-badge deber">Seguridad</span>
+                            </div>
+                            <p class="law-card-desc">Medidas de seguridad: Exige bozal, correa y control del perro peligroso; el incumplimiento permite el secuestro del animal y sanción municipal.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="user-x" style="width: 18px; color: var(--accent-primary);"></i> Artículo 14</span>
+                                <span class="law-badge deber">Responsabilidad</span>
+                            </div>
+                            <p class="law-card-desc">Responsabilidad: El propietario responde civil o penalmente por daños causados por el animal.</p>
+                        </div>
+                        <div class="law-card">
+                            <div class="law-card-header">
+                                <span class="law-card-title"><i data-lucide="skull" style="width: 18px; color: var(--accent-primary);"></i> Artículo 270 Bis (Cód. Penal)</span>
+                                <span class="law-badge sancion">Sanción Penal</span>
+                            </div>
+                            <p class="law-card-desc">Agresión de animal con lesiones graves: Incorporado por la Ley 553, establece sanción de <strong>2 a 4 años</strong> de privación de libertad si causa lesiones graves, y si causa la muerte de <strong>5 a 10 años</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div style="margin-top: 25px; display: flex; justify-content: flex-end;">
+            <button class="btn-primary" onclick="cerrarMarcoLegal()" style="padding: 12px 30px; font-size: 0.95rem; border-radius: 12px;">Entendido</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE PROCESO / FAQ -->
+<div id="modal-faq" class="modal-admin-detail" style="z-index: 10000; display: none;">
+    <div class="glass-panel modal-content-admin" style="max-width: 900px; width: 95%; text-align: left; padding: 40px; max-height: 85vh; overflow-y: auto;">
+        <div class="modal-header" style="margin-bottom: 20px;">
+            <h2 style="color: var(--accent-primary); display: flex; align-items: center; gap: 10px; font-size: clamp(1.4rem, 4vw, 1.8rem);">
+                <i data-lucide="help-circle" style="width: 28px; height: 28px;"></i> ¿Qué pasó con mi denuncia?
+            </h2>
+            <button class="btn-close" onclick="cerrarFaq()">&times;</button>
+        </div>
+        <p style="color: var(--text-dim); margin-bottom: 25px; font-size: 1.05rem;">Entendemos que te preocupas por el bienestar animal. Aquí te explicamos paso a paso qué sucede después de que envías un reporte a nuestra plataforma.</p>
+        
+        <div class="accordion">
+            <!-- Pregunta 1 -->
+            <div class="accordion-item active">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>1. ¿Cómo funciona el proceso de denuncia en la plataforma?</span>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>El proceso consta de tres pasos fundamentales:</p>
+                    <ul>
+                        <li>Recibimos tu reporte y las pruebas que adjuntes de forma inmediata.</li>
+                        <li>Un administrador revisa que la información sea verídica, coherente y que cuente con los datos necesarios para proceder.</li>
+                        <li>Una vez verificada, enviamos la información formalmente a las instituciones competentes <strong>POFOMA</strong> o <strong>Zoonosis</strong> para que actúen según sus funciones legales.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2. ¿Por qué mi denuncia debe ser verificada antes de ser enviada?</span>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>La verificación es crucial para garantizar la efectividad del sistema. Al enviar expedientes con información real y comprobable, ayudamos a que las instituciones no pierdan recursos en reportes falsos y puedan priorizar los casos donde la vida del animal corre un peligro inminente.</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>3. ¿Qué pasa con mi denuncia si la información no es verídica?</span>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>Si tras el proceso de administración se determina que la información es falsa, incompleta o carece de pruebas mínimas, la denuncia no podrá ser canalizada a las autoridades. Esto lo hacemos para mantener la seriedad de la plataforma y asegurar que los casos reales reciban la atención urgente que merecen.</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>4. ¿La plataforma realiza el rescate de los animales?</span>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p><strong>No directamente.</strong> Nuestra labor es administrativa y de gestión de datos estratégica. El poder legal para realizar rescates, allanamientos o decomisos de animales recae exclusivamente en instituciones del Estado como <strong>POFOMA</strong> o las oficinas de <strong>Zoonosis</strong> municipales.</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>5. ¿A qué institución se enviará mi reporte?</span>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>Dependerá exclusivamente de la naturaleza del caso reportado:</p>
+                    <ul>
+                        <li><strong>POFOMA:</strong> Se encarga principalmente en casos de biocidio, crueldad extrema, maltrato físico grave o tenencia ilegal de fauna silvestre.</li>
+                        <li><strong>Zoonosis:</strong> Se encarga de casos relacionados con salud pública, sobrepoblación, falta de condiciones higiénicas o mordeduras.</li>
+                    </ul>
+                    <p>Nuestro equipo administrativo determinará el destino más adecuado para asegurar que la ayuda sea lo más efectiva posible.</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>6. ¿Cómo sé si mi denuncia ya fue entregada a las autoridades?</span>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>Una vez que el administrador completa la verificación y envía el reporte a la institución correspondiente, el estado de tu denuncia se actualizará en la plataforma y podrás visualizarlo usando tu código único de seguimiento. Además, el sistema generará una confirmación de que el caso ya está en manos de las autoridades.</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 7 -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>7. ¿Es obligatorio incluir la ubicación exacta en el mapa?</span>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p><strong>Sí, es vital.</strong> Para que la plataforma procese la denuncia, es obligatorio contar con la dirección exacta o la geolocalización. Sin una ubicación precisa, las instituciones no pueden realizar la inspección técnica de campo ni el rescate del animal.</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 8 -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>8. ¿Cómo protegen mi identidad al enviar estas pruebas?</span>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>En Animal Help administramos tus datos con absoluta confidencialidad. Al enviar la información a POFOMA o Zoonosis, lo hacemos bajo un formato de reporte institucional, enfocándonos estrictamente en los hechos y las pruebas recolectadas para proteger la seguridad y anonimato del denunciante.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; display: flex; justify-content: flex-end;">
+            <button class="btn-primary" onclick="cerrarFaq()" style="padding: 12px 30px; font-size: 0.95rem; border-radius: 12px;">Entendido</button>
+        </div>
+    </div>
+</div>
+
+<!-- BANNER DE COOKIES -->
+<div id="cookie-banner" class="cookie-banner">
+    <div class="cookie-text">
+        <i data-lucide="info" style="display: inline-block; vertical-align: middle; margin-right: 10px; color: var(--accent-primary);"></i>
+        Este sitio utiliza cookies para mejorar tu experiencia y analizar el tráfico de forma segura. Al continuar navegando, aceptas el uso de cookies conforme a nuestra <a href="#" onclick="abrirReservaLegal()">Política de Privacidad</a>.
+    </div>
+    <button class="btn-primary" onclick="aceptarCookies()" style="padding: 12px 30px; font-size: 0.9rem;">Aceptar</button>
+</div>
+
+
+<script type="module" src="script.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

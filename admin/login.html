@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Autorizado | Animal Help</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="login-page">
+
+<header>
+    <a href="../index.html" style="text-decoration: none;"><img src="../images/Perrito imagen logo.jpg" alt="Patitas con Futuro" class="site-logo"></a>
+</header>
+
+<main class="login-container">
+    <div class="glass-panel login-card">
+        <div id="login-form">
+            <h2 class="form-title">Acceso Personal Autorizado</h2>
+            <p class="form-subtitle">Ingresa tus credenciales para gestionar las denuncias.</p>
+            
+            <div class="form-group">
+                <label><i data-lucide="user"></i> Usuario</label>
+                <input type="text" id="login-user" placeholder="Nombre de usuario">
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="lock"></i> Contraseña</label>
+                <input type="password" id="login-pass" placeholder="••••••••">
+            </div>
+
+            <button class="btn-primary" onclick="login()">Iniciar Sesión</button>
+            <p class="toggle-text">¿No tienes cuenta? <a href="#" onclick="toggleAuth(true)">Regístrate aquí</a></p>
+        </div>
+
+        <div id="register-form" style="display: none;">
+            <h2 class="form-title">Registro de Personal</h2>
+            <p class="form-subtitle">Crea una cuenta para acceder al panel administrativo.</p>
+            
+            <div class="form-group">
+                <label><i data-lucide="user"></i> Nuevo Usuario</label>
+                <input type="text" id="reg-user" placeholder="Nombre de usuario">
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="lock"></i> Nueva Contraseña</label>
+                <input type="password" id="reg-pass" placeholder="••••••••">
+            </div>
+
+            <button class="btn-primary" onclick="register()">Crear Cuenta</button>
+            <p class="toggle-text">¿Ya tienes cuenta? <a href="#" onclick="toggleAuth(false)">Inicia sesión</a></p>
+        </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE ERROR DE AUTENTICACIÓN -->
+    <div id="modal-error" class="modal-admin-detail" style="display: none; z-index: 3000;">
+        <div class="glass-panel modal-content-admin" style="max-width: 380px; text-align: center; border: 1px solid rgba(255, 68, 68, 0.3);">
+            <div style="background: rgba(255, 68, 68, 0.1); padding: 20px; border-radius: 50%; width: 80px; height: 80px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                <i data-lucide="shield-alert" style="color: #ff4444; width: 40px; height: 40px;"></i>
+            </div>
+            <h2 id="modal-error-title" style="color: #ff4444; margin-bottom: 10px;">Acceso Denegado</h2>
+            <p id="modal-error-text" style="color: var(--text-dim); margin-bottom: 25px;">Usuario no autorizado. Verifica tus credenciales e intenta de nuevo.</p>
+            <button class="btn-primary" onclick="cerrarError()" style="width: 100%; background: #ff4444;">Entendido</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE ADVERTENCIA (CAMPOS VACÍOS) -->
+    <div id="modal-warning" class="modal-admin-detail" style="display: none; z-index: 4000;">
+        <div class="glass-panel modal-content-admin" style="max-width: 380px; text-align: center; border: 1px solid rgba(255, 150, 0, 0.3);">
+            <div style="background: rgba(255, 150, 0, 0.1); padding: 20px; border-radius: 50%; width: 80px; height: 80px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                <i data-lucide="alert-circle" style="color: #ff9600; width: 40px; height: 40px;"></i>
+            </div>
+            <h2 style="color: #ff9600; margin-bottom: 10px;">Atención</h2>
+            <p id="modal-warning-text" style="color: var(--text-dim); margin-bottom: 25px;">Por favor, completa todos los campos para continuar.</p>
+            <button class="btn-primary" onclick="cerrarWarning()" style="width: 100%; background: #ff9600;">Entendido</button>
+        </div>
+    </div>
+</main>
+
+<script type="module" src="../script.js"></script>
+
+<script>
+    lucide.createIcons();
+    
+    function toggleAuth(showRegister) {
+        document.getElementById('login-form').style.display = showRegister ? 'none' : 'block';
+        document.getElementById('register-form').style.display = showRegister ? 'block' : 'none';
+    }
+</script>
+</body>
+</html>

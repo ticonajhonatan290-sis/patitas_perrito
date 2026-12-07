@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Help | Publicar Adopción</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="selection-page">
+
+<header>
+    <a href="index.html" style="text-decoration: none;"><img src="images/Perrito imagen logo.jpg" alt="Patitas con Futuro" class="site-logo"></a>
+    <div class="header-actions">
+        <button class="btn-outline" onclick="window.location.href='adopcion.html'">Volver al Centro</button>
+    </div>
+</header>
+
+<main class="selection-container">
+    <div class="selection-header">
+        <h1 class="main-title">Publicar <br>Animalito</h1>
+        <p>Ayúdanos a encontrarle un hogar responsable. Sube sus fotos y detalles aquí.</p>
+    </div>
+
+    <!-- Formulario para Añadir en Adopción -->
+    <div id="form-adopcion" class="form-section-container" style="max-width: 1000px; margin: 40px auto 100px;">
+        <div class="container">
+            <!-- Sección de Imagen -->
+            <div class="upload-section glass-panel">
+                <div class="upload-placeholder" onclick="document.getElementById('imagen-adopcion').click()">
+                    <i data-lucide="image-plus" style="width: 48px; height: 48px; color: var(--accent-secondary); margin-bottom: 15px;"></i>
+                    <span>Cargar Foto de la Mascota</span>
+                    <input type="file" id="imagen-adopcion" accept="image/*" style="display: none;" onchange="handleFileSelectAdopcion(event)">
+                </div>
+                
+                <div id="preview-container-adopcion" style="display: none; border-radius: 24px; overflow: hidden; height: 400px; position: relative;">
+                    <img id="preview-img-adopcion" src="" alt="Vista previa" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+
+                <div class="camera-controls" style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button class="btn-outline" id="remove-img-adopcion" style="display: none; width: 100%;" onclick="removeImageAdopcion()">
+                        <i data-lucide="trash-2"></i> Cambiar Foto
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sección de Datos -->
+            <div class="form-section glass-panel">
+                <div class="form-group">
+                    <label><i data-lucide="tag"></i> Nombre del Animalito</label>
+                    <input type="text" id="nombre-pet" placeholder="Ej: Toby, Luna, Rayo...">
+                </div>
+
+                <div class="form-group">
+                    <label><i data-lucide="calendar"></i> Año / Edad Aproximada</label>
+                    <input type="text" id="edad-pet" placeholder="Ej: 2 años, 4 meses...">
+                </div>
+
+                <div class="form-group">
+                    <label><i data-lucide="paw-print"></i> Raza (Opcional)</label>
+                    <input type="text" id="raza-pet" placeholder="Ej: Mestizo, Poodle, Pastor Alemán...">
+                </div>
+
+                <div class="form-group">
+                    <label><i data-lucide="info"></i> Características / Historia</label>
+                    <textarea id="caracteristicas-pet" placeholder="Describe su personalidad, salud, vacunas, etc."></textarea>
+                </div>
+
+                <button class="btn-primary" onclick="guardarAdopcion()" style="background: var(--gradient-secondary); box-shadow: 0 10px 20px rgba(0, 209, 255, 0.15); width: 100%;">
+                    Publicar para Adopción
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Modal de Éxito Adopción -->
+<div id="modal-success-adopcion" class="modal-admin-detail">
+    <div class="glass-panel modal-content-admin" style="max-width: 400px; text-align: center;">
+        <div style="background: rgba(0, 209, 255, 0.1); padding: 20px; border-radius: 50%; width: 80px; height: 80px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+            <i data-lucide="party-popper" style="color: var(--accent-secondary); width: 40px; height: 40px;"></i>
+        </div>
+        <h2 style="color: var(--accent-secondary); margin-bottom: 10px;">¡Publicado con éxito!</h2>
+        <p style="color: var(--text-dim); margin-bottom: 25px;">Ahora muchas familias podrán conocer a este pequeño y darle el amor que merece.</p>
+        <button class="btn-primary" onclick="window.location.href='adopcion.html'" style="width: 100%;">Ver en el Centro</button>
+    </div>
+</div>
+
+<script type="module" src="script.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

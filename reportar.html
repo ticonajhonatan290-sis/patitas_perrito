@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Help | Justicia Inmediata</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Leaflet para el Mapa -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+    <header style="display: flex; justify-content: space-between; align-items: center; padding: 20px 5%;">
+        <a href="index.html" style="text-decoration: none;"><img src="images/Perrito imagen logo.jpg"
+                alt="Patitas con Futuro" class="site-logo"></a>
+        <a href="reportar-seleccion.html" class="btn-back">
+            <i data-lucide="arrow-left"></i>
+            <span>Volver atrás</span>
+        </a>
+    </header>
+
+    <h1 class="main-title">Sube la foto y los detalles</h1>
+
+    <div class="container">
+
+        <!-- Sección de Imagen -->
+        <div class="upload-section glass-panel">
+            <div class="upload-placeholder" onclick="document.getElementById('imagen').click()">
+                <i data-lucide="image-plus"></i>
+                <span>Cargar Foto (desde tu PC/Celular)</span>
+                <input type="file" id="imagen" accept="image/*" style="display: none;"
+                    onchange="handleFileSelect(event)">
+            </div>
+
+            <div id="preview-container">
+                <img id="preview-img" src="" alt="Vista previa">
+            </div>
+
+            <div class="camera-controls">
+                <button class="btn-outline" onclick="openCamera()">
+                    <i data-lucide="camera"
+                        style="width: 16px; height: 16px; vertical-align: middle; margin-right: 5px;"></i>
+                    Tomar Foto
+                </button>
+                <button class="btn-outline" id="remove-img" style="display: none;" onclick="removeImage()">
+                    Eliminar Foto
+                </button>
+            </div>
+        </div>
+
+        <!-- Sección de Formulario -->
+        <div class="form-section glass-panel">
+
+            <div class="form-group">
+                <label>Municipio</label>
+                <select id="municipio">
+                    <option value="" disabled selected>Selecciona un municipio</option>
+                    <option value="El Alto">El Alto</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Descripción del hecho</label>
+                <textarea id="descripcion" placeholder="Describe lo sucedido detalladamente..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="phone"></i> N° de Teléfono (Opcional)</label>
+                <input type="tel" id="telefono" placeholder="Ej: 71234567 o 22841234">
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="map"></i> Ubicación del Incidente</label>
+
+                <div class="location-tabs">
+                    <button type="button" class="tab-btn active" onclick="switchLocationMode('auto')" id="tab-auto">Mi
+                        GPS Actual</button>
+                    <button type="button" class="tab-btn" onclick="switchLocationMode('manual')" id="tab-manual">Manual
+                        / Otro Lugar</button>
+                </div>
+
+                <!-- Opción Automática -->
+                <div id="location-auto-panel">
+                    <button type="button" class="btn-outline" onclick="obtenerUbicacion()" id="btn-location"
+                        style="width: 100%;">
+                        <i data-lucide="navigation"></i> Obtener Ubicación Actual
+                    </button>
+                    <p id="location-status"
+                        style="font-size: 0.8rem; color: var(--accent-primary); margin-top: 10px; display: none; text-align: center;">
+                        ✓ Ubicación capturada con éxito
+                    </p>
+                </div>
+
+                <!-- Opción Manual -->
+                <div id="location-manual-panel" style="display: none;">
+                    <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 10px;">Haz clic en el mapa para
+                        marcar el lugar exacto:</p>
+                    <div id="map" style="height: 300px; border-radius: 20px; border: 1px solid var(--glass-border);">
+                    </div>
+                </div>
+
+                <input type="hidden" id="ubicacion-link">
+            </div>
+
+            <button class="btn-primary" onclick="guardarDenuncia()">Enviar denuncia</button>
+
+        </div>
+
+    </div>
+
+    <!-- Modal para Cámara -->
+    <div id="camera-modal">
+
+        <video id="video" autoplay playsinline></video>
+        <div class="modal-btns">
+            <button class="btn-primary" onclick="takeSnapshot()">Capturar</button>
+            <button class="btn-outline" onclick="closeCamera()"
+                style="background: white; color: black;">Cancelar</button>
+        </div>
+        <canvas id="canvas" style="display:none;"></canvas>
+    </div>
+
+    <!-- MODAL DE ÉXITO -->
+    <div id="modal-success" class="modal-admin-detail" style="display: none; z-index: 3000;">
+        <div class="glass-panel modal-content-admin"
+            style="max-width: 400px; text-align: center; border: 1px solid rgba(0, 255, 136, 0.2);">
+            <div
+                style="background: rgba(0, 255, 136, 0.1); padding: 20px; border-radius: 50%; width: 80px; height: 80px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                <i data-lucide="check-circle" style="color: var(--accent-primary); width: 50px; height: 50px;"></i>
+            </div>
+            <h2 style="color: var(--accent-primary); margin-bottom: 10px;">¡Reporte Enviado!</h2>
+            <p style="color: var(--text-dim); margin-bottom: 15px;">Gracias por tu valentía. Tu denuncia ha sido
+                registrada con éxito.</p>
+
+            <div class="tracking-code-display">
+                <h4>CÓDIGO DE SEGUIMIENTO:</h4>
+                <div id="display-tracking-code" class="tracking-code-value">---</div>
+                <p style="font-size: 0.75rem; color: var(--accent-primary); margin-top: 10px; font-weight: 700;">Guarda
+                    este código para consultar el estado de tu caso.</p>
+            </div>
+
+            <button class="btn-primary" onclick="cerrarSuccess()" style="width: 100%;">Entendido</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
